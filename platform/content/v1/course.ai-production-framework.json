@@ -1,0 +1,275 @@
+{
+  "id": "course_aipf",
+  "slug": "ai-production-framework",
+  "title": "AI Production Framework",
+  "description": "A practical system for teaching responsible, intentional AI use in the classroom.",
+  "version": "v1",
+  "modules": [
+    {
+      "id": "literacy",
+      "title": "AI Literacy",
+      "summary": "Understand what AI is (and isn't) so you can use it responsibly.",
+      "activities": [
+        {
+          "id": "literacy_quiz",
+          "type": "quiz",
+          "title": "AI Literacy Check",
+          "prompt": "Answer a few quick questions to confirm your understanding of AI basics.",
+          "rubric": {
+            "kind": "quiz",
+            "passingScorePercent": 70,
+            "questions": [
+              {
+                "id": "q1",
+                "prompt": "Which statement is the most accurate?",
+                "choices": [
+                  "AI always tells the truth.",
+                  "AI predicts patterns based on training data.",
+                  "AI can read minds.",
+                  "AI is the same as the internet."
+                ],
+                "correctChoiceIndex": 1,
+                "explanation": "Most modern AI systems generate outputs by learning patterns from data."
+              },
+              {
+                "id": "q2",
+                "prompt": "A good classroom expectation for AI use is:",
+                "choices": [
+                  "Never use AI for anything.",
+                  "Use AI freely without attribution.",
+                  "Use AI with transparency and verification.",
+                  "Use AI only to copy answers."
+                ],
+                "correctChoiceIndex": 2,
+                "explanation": "Clear boundaries plus verification helps students build real skill."
+              },
+              {
+                "id": "q3",
+                "prompt": "What is a common risk of using AI outputs uncritically?",
+                "choices": [
+                  "It always increases originality.",
+                  "It can fabricate plausible-sounding information.",
+                  "It makes math impossible.",
+                  "It deletes your files."
+                ],
+                "correctChoiceIndex": 1,
+                "explanation": "Hallucinations are a known limitation; verification is required."
+              }
+            ]
+          }
+        },
+        {
+          "id": "literacy_reflection",
+          "type": "reflection",
+          "title": "Define Responsible Use",
+          "prompt": "In your own words, define what responsible AI use looks like in a classroom. Include at least one example of verification.",
+          "rubric": {
+            "kind": "reflection",
+            "minChars": 120,
+            "passing": "submitted"
+          }
+        }
+      ]
+    },
+    {
+      "id": "competencies",
+      "title": "Core Competencies",
+      "summary": "Build the four skills every AI user needs: prompting, privacy, ethics, and verification.",
+      "activities": [
+        {
+          "id": "competencies_quiz",
+          "type": "quiz",
+          "title": "Competencies Check",
+          "prompt": "Test your understanding of the four core competencies.",
+          "rubric": {
+            "kind": "quiz",
+            "passingScorePercent": 70,
+            "questions": [
+              {
+                "id": "q1",
+                "prompt": "Verification primarily means:",
+                "choices": [
+                  "Accepting AI output because it sounds confident.",
+                  "Checking claims against reliable sources and evidence.",
+                  "Only using longer prompts.",
+                  "Avoiding all AI tools."
+                ],
+                "correctChoiceIndex": 1
+              },
+              {
+                "id": "q2",
+                "prompt": "A privacy-safe practice is:",
+                "choices": [
+                  "Sharing student identifiers in prompts.",
+                  "Pasting IEP details into a chatbot.",
+                  "Using anonymized or synthetic examples when possible.",
+                  "Uploading gradebooks to public tools."
+                ],
+                "correctChoiceIndex": 2
+              },
+              {
+                "id": "q3",
+                "prompt": "Ethical AI use in school includes:",
+                "choices": [
+                  "Hiding AI use from teachers.",
+                  "Using AI to replace all thinking.",
+                  "Citing AI assistance and explaining decisions.",
+                  "Copying final answers without changes."
+                ],
+                "correctChoiceIndex": 2
+              }
+            ]
+          }
+        },
+        {
+          "id": "competencies_reflection",
+          "type": "reflection",
+          "title": "Set Your Norms",
+          "prompt": "Write 3 classroom norms for AI use. For each, explain why it matters and how students can follow it.",
+          "rubric": {
+            "kind": "reflection",
+            "minChars": 120,
+            "passing": "submitted"
+          }
+        }
+      ]
+    },
+    {
+      "id": "modes",
+      "title": "AI Modes",
+      "summary": "Use AI intentionally: ideation, tutor, evaluator, tool, simulator.",
+      "activities": [
+        {
+          "id": "modes_quiz",
+          "type": "quiz",
+          "title": "Modes Check",
+          "prompt": "Confirm you can distinguish modes by intent.",
+          "rubric": {
+            "kind": "quiz",
+            "passingScorePercent": 70,
+            "questions": [
+              {
+                "id": "q1",
+                "prompt": "Which mode is best for generating options early in a task?",
+                "choices": [
+                  "Evaluator",
+                  "Ideation",
+                  "Publish",
+                  "Verification"
+                ],
+                "correctChoiceIndex": 1
+              },
+              {
+                "id": "q2",
+                "prompt": "Which mode is best when you need feedback against criteria?",
+                "choices": [
+                  "Tutor",
+                  "Evaluator",
+                  "Tool",
+                  "Ideation"
+                ],
+                "correctChoiceIndex": 1
+              },
+              {
+                "id": "q3",
+                "prompt": "A key risk if modes are not declared clearly is:",
+                "choices": [
+                  "Better student outcomes",
+                  "Blurred responsibility and academic integrity confusion",
+                  "More reliable facts",
+                  "Faster grading always"
+                ],
+                "correctChoiceIndex": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "modes_reflection",
+          "type": "reflection",
+          "title": "Choose A Mode",
+          "prompt": "Pick one AI Mode and describe a specific classroom activity where that mode is the right fit. Include the boundaries you would set.",
+          "rubric": {
+            "kind": "reflection",
+            "minChars": 120,
+            "passing": "submitted"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spiral",
+      "title": "Production Spiral",
+      "summary": "Apply AI within a repeatable workflow: pre-production, production, post-production, publish & reflect.",
+      "activities": [
+        {
+          "id": "spiral_quiz",
+          "type": "quiz",
+          "title": "Spiral Check",
+          "prompt": "Confirm you understand where AI fits in the workflow.",
+          "rubric": {
+            "kind": "quiz",
+            "passingScorePercent": 70,
+            "questions": [
+              {
+                "id": "q1",
+                "prompt": "Pre-production is most about:",
+                "choices": [
+                  "Finalizing and publishing",
+                  "Planning, constraints, and intent",
+                  "Copying AI output directly",
+                  "Ignoring feedback"
+                ],
+                "correctChoiceIndex": 1
+              },
+              {
+                "id": "q2",
+                "prompt": "Post-production is most about:",
+                "choices": [
+                  "Drafting without revision",
+                  "Refinement, verification, and polish",
+                  "Paying subscriptions",
+                  "Only brainstorming"
+                ],
+                "correctChoiceIndex": 1
+              },
+              {
+                "id": "q3",
+                "prompt": "Publish & reflect should include:",
+                "choices": [
+                  "No documentation",
+                  "A brief account of process and tool use",
+                  "Only screenshots",
+                  "Deleting drafts"
+                ],
+                "correctChoiceIndex": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "spiral_reflection",
+          "type": "reflection",
+          "title": "Design A Spiral Assignment",
+          "prompt": "Outline a simple assignment using the Production Spiral. Name each phase and one way students can use AI appropriately in that phase.",
+          "rubric": {
+            "kind": "reflection",
+            "minChars": 120,
+            "passing": "submitted"
+          }
+        }
+      ]
+    }
+  ],
+  "certificateRequirements": {
+    "minCompletionPercent": 100,
+    "minAverageScore": 80,
+    "requiredActivityIds": [
+      "literacy_quiz",
+      "competencies_quiz",
+      "modes_quiz",
+      "spiral_quiz"
+    ]
+  }
+}
+

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tool Mode — AI Modes</title>
+    <meta name="description" content="Guide to using AI Tool Mode within the AI Production Framework." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="layout">
+      <header class="header">
+        <div class="header__container">
+          <a class="header__brand" href="../index.html">
+            <p class="header__eyebrow">Doud Works</p>
+            <h1 class="header__title">AI Production Framework</h1>
+          </a>
+          <nav class="nav" aria-label="Primary">
+            <ul class="nav__list">
+              <li class="nav__item"><a href="../start-here.html" class="nav__link">Start Here</a></li>
+              <li class="nav__item"><a href="../ai-literacy.html" class="nav__link">AI Literacy</a></li>
+              <li class="nav__item nav__item--dropdown">
+                <a class="nav__link nav__link--parent">
+                  Core Competencies
+                  <svg class="nav__chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </a>
+                <ul class="nav__dropdown">
+                  <li class="nav__dropdown-item"><a href="../ai-core-competencies.html" class="nav__dropdown-link">Overview</a></li>
+                  <li class="nav__dropdown-item"><a href="../ai-core-competencies/prompting.html" class="nav__dropdown-link">Prompting</a></li>
+                  <li class="nav__dropdown-item"><a href="../ai-core-competencies/data-privacy.html" class="nav__dropdown-link">Data &amp; Privacy</a></li>
+                  <li class="nav__dropdown-item"><a href="../ai-core-competencies/ethics.html" class="nav__dropdown-link">Ethics</a></li>
+                  <li class="nav__dropdown-item"><a href="../ai-core-competencies/verification.html" class="nav__dropdown-link">Verification</a></li>
+                </ul>
+              </li>
+              <li class="nav__item nav__item--dropdown">
+                <a class="nav__link nav__link--parent">
+                  AI Modes
+                  <svg class="nav__chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </a>
+                <ul class="nav__dropdown">
+                  <li class="nav__dropdown-item"><a href="../ai-modes.html" class="nav__dropdown-link">Overview</a></li>
+                  <li class="nav__dropdown-item"><a href="../ai-modes/ideation.html" class="nav__dropdown-link">Ideation</a></li>
+                  <li class="nav__dropdown-item"><a href="../ai-modes/tutor.html" class="nav__dropdown-link">Tutor</a></li>
+                  <li class="nav__dropdown-item"><a href="../ai-modes/evaluator.html" class="nav__dropdown-link">Evaluator</a></li>
+                  <li class="nav__dropdown-item"><a href="../ai-modes/tool.html" class="nav__dropdown-link" aria-current="page">Tool</a></li>
+                  <li class="nav__dropdown-item"><a href="../ai-modes/simulator.html" class="nav__dropdown-link">Simulator</a></li>
+                </ul>
+              </li>
+              <li class="nav__item nav__item--dropdown">
+                <a class="nav__link nav__link--parent">
+                  Production Spiral
+                  <svg class="nav__chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </a>
+                <ul class="nav__dropdown">
+                  <li class="nav__dropdown-item"><a href="../ai-production-spiral.html" class="nav__dropdown-link">Overview</a></li>
+                  <li class="nav__dropdown-item"><a href="../ai-production-spiral/pre-production.html" class="nav__dropdown-link">Pre-Production</a></li>
+                  <li class="nav__dropdown-item"><a href="../ai-production-spiral/production.html" class="nav__dropdown-link">Production</a></li>
+                  <li class="nav__dropdown-item"><a href="../ai-production-spiral/post-production.html" class="nav__dropdown-link">Post-Production</a></li>
+                  <li class="nav__dropdown-item"><a href="../ai-production-spiral/publish-reflect.html" class="nav__dropdown-link">Publish &amp; Reflect</a></li>
+                </ul>
+              </li>
+              <li class="nav__item"><a href="../resources.html" class="nav__link">Resources</a></li>
+              <li class="nav__item"><a href="../ai-permit-license.html" class="nav__link">AI Permit</a></li>
+              <li class="nav__item"><a href="../classroom-use-cases.html" class="nav__link">Use Cases</a></li>
+              <li class="nav__item"><a href="../faq.html" class="nav__link">FAQ</a></li>
+              <li class="nav__item"><a href="../pricing.html" class="nav__link nav__cta">Get Access</a></li>
+            </ul>
+          </nav>
+          <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <span class="nav__toggle-icon"></span>
+          </button>
+        </div>
+      </header>
+      <div class="nav-overlay"></div>
+
+      <main class="main" id="main-content">
+        <section class="hero">
+          <p class="hero__kicker">AI Mode</p>
+          <h2>Tool Mode</h2>
+          <p class="hero__lead">
+            Tool Mode is used when a user has a clear direction and wants AI to execute a specific task. In this mode, AI functions like a tool rather than a thinking partner.
+          </p>
+          <p class="hero__lead">The user defines the goal, constraints, and expectations, and the AI assists with production, transformation, or efficiency. Tool Mode is about doing, not deciding.</p>
+        </section>
+
+        <section class="info-board">
+          <article class="info-card info-card--accent info-card--stack">
+            <span class="info-card__badge">01</span>
+            <h3>When to use this mode</h3>
+            <p>Tool Mode is appropriate when:</p>
+            <ul>
+              <li>You know what you want the output to be</li>
+              <li>The task is procedural, repetitive, or time-intensive</li>
+              <li>You are translating ideas into a usable format</li>
+              <li>You need multiple variations of a known structure</li>
+              <li>You are generating assets that support, not define, thinking</li>
+            </ul>
+            <p>This mode is especially useful after understanding and direction have already been established.</p>
+          </article>
+
+          <article class="info-card info-card--stack">
+            <span class="info-card__badge">02</span>
+            <h3>When not to use this mode</h3>
+            <p>Tool Mode should not be used when:</p>
+            <ul>
+              <li>The user is unclear about purpose or direction</li>
+              <li>Understanding has not yet been developed</li>
+              <li>Decisions are still being made</li>
+              <li>Original thinking or learning is the goal</li>
+              <li>The output would be mistaken for human-authored work</li>
+            </ul>
+            <p>Using Tool Mode too early often results in generic work and weak authenticity.</p>
+          </article>
+        </section>
+
+        <section class="info-board">
+          <article class="info-card info-card--stack info-card--wide">
+            <span class="info-card__badge">03</span>
+            <h3>Example prompts</h3>
+            <ul>
+              <li>"You are an experienced math educator. Generate 20 practice problems that match the structure and difficulty of this example."</li>
+              <li>"You are a graphic designer. Combine these elements into a single slide following these layout constraints."</li>
+              <li>"Reformat this text into a clear checklist without changing the content."</li>
+              <li>"Generate multiple versions of this image concept using the following criteria."</li>
+            </ul>
+            <p>These prompts make direction explicit and position AI as an executor.</p>
+          </article>
+        </section>
+
+        <section class="info-board">
+          <article class="info-card info-card--stack">
+            <span class="info-card__badge">04</span>
+            <h3>What students often do wrong</h3>
+            <p>A common mistake in Tool Mode is treating the output as inherently authentic.</p>
+            <p>
+              Students may rely exclusively on this mode and assume that because the output matches the task, it represents their thinking. In reality, Tool Mode involves significant offloading.
+            </p>
+            <p>Another issue is skipping earlier modes entirely. When Tool Mode is used without prior ideation, learning, or evaluation, the result lacks depth and ownership.</p>
+          </article>
+
+          <article class="info-card info-card--accent info-card--stack">
+            <span class="info-card__badge">05</span>
+            <h3>What good use looks like</h3>
+            <p>Effective use of Tool Mode is intentional and well-scaffolded. Good use includes:</p>
+            <ul>
+              <li>Entering Tool Mode with a clear plan</li>
+              <li>Providing specific constraints and context</li>
+              <li>Using AI to accelerate production, not replace thinking</li>
+              <li>Generating multiple outputs for comparison</li>
+              <li>Pairing Tool Mode with reflection or evaluation</li>
+            </ul>
+            <p>Authentic Tool Mode use is usually preceded by evidence of thinking in other modes.</p>
+          </article>
+        </section>
+
+        <section class="info-board">
+          <article class="info-card info-card--stack info-card--wide">
+            <span class="info-card__badge">06</span>
+            <h3>How Tool Mode fits into the larger framework</h3>
+            <p>Tool Mode is powerful, but it is not sufficient on its own.</p>
+            <p>
+              It works best when layered on top of Ideation, Tutor, and Evaluator Modes. When used in isolation, it produces output. When used intentionally, it supports learning, creativity, and productivity without obscuring authorship.
+            </p>
+          </article>
+        </section>
+
+        <nav class="page-nav">
+          <a href="evaluator.html" class="page-nav__link page-nav__link--prev">
+            <span class="page-nav__label">&larr; Previous</span>
+            <span class="page-nav__title">Evaluator</span>
+          </a>
+          <a href="simulator.html" class="page-nav__link page-nav__link--next">
+            <span class="page-nav__label">Next &rarr;</span>
+            <span class="page-nav__title">Simulator</span>
+          </a>
+        </nav>
+
+        <footer class="footer">
+          <p>&copy; 2025 Doud Works. All rights reserved.</p>
+          <p><a href="mailto:hello@doudworks.com">hello@doudworks.com</a></p>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      const navToggle = document.querySelector('.nav__toggle');
+      const navList = document.querySelector('.nav__list');
+      const navOverlay = document.querySelector('.nav-overlay');
+      const dropdowns = document.querySelectorAll('.nav__item--dropdown');
+
+      function openNav() {
+        navToggle.classList.add('active');
+        navToggle.setAttribute('aria-expanded', 'true');
+        navList.classList.add('active');
+        navOverlay.classList.add('active');
+        document.body.classList.add('nav-open');
+      }
+
+      function closeNav() {
+        navToggle.classList.remove('active');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navList.classList.remove('active');
+        navOverlay.classList.remove('active');
+        document.body.classList.remove('nav-open');
+      }
+
+      navToggle.addEventListener('click', () => {
+        navList.classList.contains('active') ? closeNav() : openNav();
+      });
+
+      navOverlay.addEventListener('click', closeNav);
+
+      dropdowns.forEach(dropdown => {
+        const parentLink = dropdown.querySelector('.nav__link--parent');
+        parentLink.addEventListener('click', (e) => {
+          if (window.innerWidth <= 1024) {
+            e.preventDefault();
+            dropdown.classList.toggle('expanded');
+          }
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navList.classList.contains('active')) closeNav();
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 1024 && navList.classList.contains('active')) closeNav();
+      });
+    </script>
+  </body>
+</html>

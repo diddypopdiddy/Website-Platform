@@ -1,0 +1,13 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+
+# Local storage (dev)
+storage/uploads
+storage/certificates
+
+# Logs
+*.log
+

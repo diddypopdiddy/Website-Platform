@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: aipf
+      POSTGRES_PASSWORD: aipf
+      POSTGRES_DB: aipf
+    ports:
+      - "5432:5432"
+    volumes:
+      - aipf_db:/var/lib/postgresql/data
+
+volumes:
+  aipf_db:
+

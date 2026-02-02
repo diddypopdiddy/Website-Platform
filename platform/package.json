@@ -1,0 +1,22 @@
+{
+  "name": "ai-production-platform",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run build -w @aipf/core && concurrently -n core,api,web -c magenta,blue,green \"npm run dev -w @aipf/core\" \"npm run dev -w @aipf/api\" \"npm run dev -w @aipf/web\"",
+    "dev:api": "npm run dev -w @aipf/api",
+    "dev:web": "npm run dev -w @aipf/web",
+    "build": "npm run build -w @aipf/core && npm run build -w @aipf/api && npm run build -w @aipf/web",
+    "typecheck": "npm run typecheck -w @aipf/core && npm run typecheck -w @aipf/api && npm run typecheck -w @aipf/web",
+    "lint": "npm run lint -w @aipf/core && npm run lint -w @aipf/api && npm run lint -w @aipf/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
