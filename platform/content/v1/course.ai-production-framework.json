@@ -3,7 +3,7 @@
   "slug": "ai-production-framework",
   "title": "AI Production Framework",
   "description": "A practical system for teaching responsible, intentional AI use in the classroom.",
-  "version": "v1",
+  "version": "v2",
   "modules": [
     {
       "id": "literacy",
@@ -13,47 +13,47 @@
         {
           "id": "literacy_quiz",
           "type": "quiz",
-          "title": "AI Literacy Check",
-          "prompt": "Answer a few quick questions to confirm your understanding of AI basics.",
+          "title": "AI Literacy Intro",
+          "prompt": "Explore all four AI literacy parts, then complete the module.",
           "rubric": {
             "kind": "quiz",
             "passingScorePercent": 70,
             "questions": [
               {
                 "id": "q1",
-                "prompt": "Which statement is the most accurate?",
+                "prompt": "AI is best defined as:",
                 "choices": [
-                  "AI always tells the truth.",
-                  "AI predicts patterns based on training data.",
-                  "AI can read minds.",
-                  "AI is the same as the internet."
+                  "A fully independent intelligence that does not need human design.",
+                  "Computer code designed by humans to do tasks that are usually done by humans on a computer.",
+                  "A search engine that only copies websites.",
+                  "A tool that is always correct and objective."
                 ],
                 "correctChoiceIndex": 1,
-                "explanation": "Most modern AI systems generate outputs by learning patterns from data."
+                "explanation": "AI systems are human-built tools and should be directed and evaluated by people."
               },
               {
                 "id": "q2",
-                "prompt": "A good classroom expectation for AI use is:",
+                "prompt": "Which summary best matches AI history?",
                 "choices": [
-                  "Never use AI for anything.",
-                  "Use AI freely without attribution.",
-                  "Use AI with transparency and verification.",
-                  "Use AI only to copy answers."
+                  "AI started recently and became advanced immediately in one step.",
+                  "AI began in the 1950s and progressed through ups and downs before accelerating with modern compute and data.",
+                  "AI replaced all software once the internet launched.",
+                  "AI has stayed mostly unchanged since it was first proposed."
                 ],
-                "correctChoiceIndex": 2,
-                "explanation": "Clear boundaries plus verification helps students build real skill."
+                "correctChoiceIndex": 1,
+                "explanation": "AI capability reflects decades of development plus recent infrastructure gains."
               },
               {
                 "id": "q3",
-                "prompt": "What is a common risk of using AI outputs uncritically?",
+                "prompt": "Which statement about current AI applications is most accurate?",
                 "choices": [
-                  "It always increases originality.",
-                  "It can fabricate plausible-sounding information.",
-                  "It makes math impossible.",
-                  "It deletes your files."
+                  "Most real-world AI is narrow and task-specific, while broader general-use systems are still guided by humans.",
+                  "Current AI is fully general and can replace human judgment in every context.",
+                  "AI tools can only be used for one domain, like image generation.",
+                  "General AI systems do not need user direction or verification."
                 ],
-                "correctChoiceIndex": 1,
-                "explanation": "Hallucinations are a known limitation; verification is required."
+                "correctChoiceIndex": 0,
+                "explanation": "Most production AI remains task-focused and still requires human direction."
               }
             ]
           }
@@ -73,188 +73,858 @@
     },
     {
       "id": "competencies",
-      "title": "Core Competencies",
-      "summary": "Build the four skills every AI user needs: prompting, privacy, ethics, and verification.",
+      "title": "Core Competencies: Foundations",
+      "summary": "Think of these like drivers permit rules: foundational habits you carry every time you use AI.",
       "activities": [
         {
           "id": "competencies_quiz",
           "type": "quiz",
-          "title": "Competencies Check",
-          "prompt": "Test your understanding of the four core competencies.",
+          "title": "Core Competencies Intro Check",
+          "prompt": "Review each core competency, then complete the mini quiz.",
           "rubric": {
             "kind": "quiz",
             "passingScorePercent": 70,
             "questions": [
               {
                 "id": "q1",
-                "prompt": "Verification primarily means:",
+                "prompt": "Prompting:",
                 "choices": [
-                  "Accepting AI output because it sounds confident.",
-                  "Checking claims against reliable sources and evidence.",
-                  "Only using longer prompts.",
-                  "Avoiding all AI tools."
+                  "Less context gets better results.",
+                  "More context gets better results.",
+                  "Context does not matter."
                 ],
-                "correctChoiceIndex": 1
+                "correctChoiceIndex": 1,
+                "explanation": "Clear, relevant context improves output quality."
               },
               {
                 "id": "q2",
-                "prompt": "A privacy-safe practice is:",
+                "prompt": "Data and privacy:",
                 "choices": [
-                  "Sharing student identifiers in prompts.",
-                  "Pasting IEP details into a chatbot.",
-                  "Using anonymized or synthetic examples when possible.",
-                  "Uploading gradebooks to public tools."
+                  "All information is fine to input if the tool seems helpful.",
+                  "Anonymize and generalize when possible; avoid sensitive data.",
+                  "Only student names need to be removed."
                 ],
-                "correctChoiceIndex": 2
+                "correctChoiceIndex": 1,
+                "explanation": "Protect sensitive data and minimize identifying details."
               },
               {
                 "id": "q3",
-                "prompt": "Ethical AI use in school includes:",
+                "prompt": "Verification:",
                 "choices": [
-                  "Hiding AI use from teachers.",
-                  "Using AI to replace all thinking.",
-                  "Citing AI assistance and explaining decisions.",
-                  "Copying final answers without changes."
+                  "AI is accurate by default, so checking is optional.",
+                  "AI can be wrong, so fact-check as needed.",
+                  "Only fact-check if the output sounds strange."
                 ],
-                "correctChoiceIndex": 2
+                "correctChoiceIndex": 1,
+                "explanation": "Verification is required before relying on AI outputs."
+              },
+              {
+                "id": "q4",
+                "prompt": "Ethics:",
+                "choices": [
+                  "Use AI for everything to save time.",
+                  "Never use AI under any circumstance.",
+                  "Decide when AI should/shouldn't be used and check for bias in prompts and outputs."
+                ],
+                "correctChoiceIndex": 2,
+                "explanation": "Ethical use depends on context, boundaries, and bias checks."
               }
             ]
-          }
-        },
-        {
-          "id": "competencies_reflection",
-          "type": "reflection",
-          "title": "Set Your Norms",
-          "prompt": "Write 3 classroom norms for AI use. For each, explain why it matters and how students can follow it.",
-          "rubric": {
-            "kind": "reflection",
-            "minChars": 120,
-            "passing": "submitted"
           }
         }
       ]
     },
     {
-      "id": "modes",
-      "title": "AI Modes",
-      "summary": "Use AI intentionally: ideation, tutor, evaluator, tool, simulator.",
+      "id": "competencies_sorting",
+      "title": "Core Competencies Practice",
+      "summary": "Practice classifying real scenarios for data/privacy, prompting quality, verification risk, and ethics.",
       "activities": [
         {
-          "id": "modes_quiz",
+          "id": "competencies_sorting_lab",
           "type": "quiz",
-          "title": "Modes Check",
-          "prompt": "Confirm you can distinguish modes by intent.",
+          "title": "Core Competencies Practice",
+          "prompt": "Choose a competency button to open its practice activity. Complete Prompting, Data & Privacy, Verification, and Ethics before submitting.",
           "rubric": {
             "kind": "quiz",
             "passingScorePercent": 70,
             "questions": [
               {
-                "id": "q1",
-                "prompt": "Which mode is best for generating options early in a task?",
+                "id": "prompting_rank_1_worst",
+                "prompt": "Rank 1 (Worst): Which prompt belongs in the worst slot?",
                 "choices": [
-                  "Evaluator",
-                  "Ideation",
-                  "Publish",
-                  "Verification"
+                  "Write it for me.",
+                  "Make this better.",
+                  "Help me write an essay about climate change.",
+                  "Give me feedback on this paragraph.",
+                  "You are a supportive writing coach. Give feedback on clarity and structure, ask two questions, and do not rewrite my work."
                 ],
-                "correctChoiceIndex": 1
+                "correctChoiceIndex": 0,
+                "explanation": "The worst prompt fully outsources authorship and learning."
               },
               {
-                "id": "q2",
-                "prompt": "Which mode is best when you need feedback against criteria?",
+                "id": "prompting_rank_2",
+                "prompt": "Rank 2: Which prompt belongs in slot 2?",
                 "choices": [
-                  "Tutor",
-                  "Evaluator",
-                  "Tool",
-                  "Ideation"
+                  "Write it for me.",
+                  "Make this better.",
+                  "Help me write an essay about climate change.",
+                  "Give me feedback on this paragraph.",
+                  "You are a supportive writing coach. Give feedback on clarity and structure, ask two questions, and do not rewrite my work."
                 ],
-                "correctChoiceIndex": 1
+                "correctChoiceIndex": 1,
+                "explanation": "It gives direction, but still lacks context and boundaries."
               },
               {
-                "id": "q3",
-                "prompt": "A key risk if modes are not declared clearly is:",
+                "id": "prompting_rank_3",
+                "prompt": "Rank 3: Which prompt belongs in the middle slot?",
                 "choices": [
-                  "Better student outcomes",
-                  "Blurred responsibility and academic integrity confusion",
-                  "More reliable facts",
-                  "Faster grading always"
+                  "Write it for me.",
+                  "Make this better.",
+                  "Help me write an essay about climate change.",
+                  "Give me feedback on this paragraph.",
+                  "You are a supportive writing coach. Give feedback on clarity and structure, ask two questions, and do not rewrite my work."
                 ],
-                "correctChoiceIndex": 1
+                "correctChoiceIndex": 2,
+                "explanation": "A clearer task helps, but this still needs constraints and support framing."
+              },
+              {
+                "id": "prompting_rank_4",
+                "prompt": "Rank 4: Which prompt belongs in slot 4?",
+                "choices": [
+                  "Write it for me.",
+                  "Make this better.",
+                  "Help me write an essay about climate change.",
+                  "Give me feedback on this paragraph.",
+                  "You are a supportive writing coach. Give feedback on clarity and structure, ask two questions, and do not rewrite my work."
+                ],
+                "correctChoiceIndex": 3,
+                "explanation": "Feedback requests are more supportive than replacement writing."
+              },
+              {
+                "id": "prompting_rank_5_best",
+                "prompt": "Rank 5 (Best): Which prompt belongs in the best slot?",
+                "choices": [
+                  "Write it for me.",
+                  "Make this better.",
+                  "Help me write an essay about climate change.",
+                  "Give me feedback on this paragraph.",
+                  "You are a supportive writing coach. Give feedback on clarity and structure, ask two questions, and do not rewrite my work."
+                ],
+                "correctChoiceIndex": 4,
+                "explanation": "Best prompt defines role, feedback focus, and a clear boundary not to rewrite."
+              },
+              {
+                "id": "data_privacy_social_security",
+                "prompt": "Data point: Social Security number",
+                "choices": [
+                  "Allowed",
+                  "Not allowed"
+                ],
+                "correctChoiceIndex": 1,
+                "explanation": "Highly sensitive personal information should never be entered into AI tools."
+              },
+              {
+                "id": "data_privacy_birthdate",
+                "prompt": "Data point: Birthdate",
+                "choices": [
+                  "Allowed",
+                  "Not allowed"
+                ],
+                "correctChoiceIndex": 1,
+                "explanation": "Birthdates are personally identifying and should be treated as restricted."
+              },
+              {
+                "id": "data_privacy_home_address",
+                "prompt": "Data point: Home address",
+                "choices": [
+                  "Allowed",
+                  "Not allowed"
+                ],
+                "correctChoiceIndex": 1,
+                "explanation": "Home addresses are sensitive identifying data."
+              },
+              {
+                "id": "data_privacy_student_full_name",
+                "prompt": "Data point: Student full name",
+                "choices": [
+                  "Allowed",
+                  "Not allowed"
+                ],
+                "correctChoiceIndex": 1,
+                "explanation": "Full names can identify individuals and should be protected."
+              },
+              {
+                "id": "data_privacy_favorite_color",
+                "prompt": "Data point: Favorite color",
+                "choices": [
+                  "Allowed",
+                  "Not allowed"
+                ],
+                "correctChoiceIndex": 0,
+                "explanation": "General non-identifying preferences are typically safe."
+              },
+              {
+                "id": "data_privacy_grade_band_only",
+                "prompt": "Data point: Grade band only (for example, 9th grade)",
+                "choices": [
+                  "Allowed",
+                  "Not allowed"
+                ],
+                "correctChoiceIndex": 0,
+                "explanation": "Generalized context without direct identifiers is usually acceptable."
+              },
+              {
+                "id": "data_privacy_generic_writing_topic",
+                "prompt": "Data point: Generic writing topic",
+                "choices": [
+                  "Allowed",
+                  "Not allowed"
+                ],
+                "correctChoiceIndex": 0,
+                "explanation": "Generic task context does not identify a person."
+              },
+              {
+                "id": "data_privacy_anonymized_sample",
+                "prompt": "Data point: Anonymized sample paragraph",
+                "choices": [
+                  "Allowed",
+                  "Not allowed"
+                ],
+                "correctChoiceIndex": 0,
+                "explanation": "Anonymized examples are generally safer than identifiable records."
+              },
+              {
+                "id": "verification_card_1_bucket",
+                "prompt": "Verification: \"This article says drinking coffee dehydrates you more than water hydrates you.\" Choose the risk level.",
+                "choices": [
+                  "Must verify",
+                  "Nice to verify",
+                  "Low-risk opinion"
+                ],
+                "correctChoiceIndex": 0,
+                "explanation": "This is a factual health claim and should be checked."
+              },
+              {
+                "id": "verification_card_1_method",
+                "prompt": "Verification: \"This article says drinking coffee dehydrates you more than water hydrates you.\" Choose the best verification method.",
+                "choices": [
+                  "Google search",
+                  "Ask AI for sources",
+                  "Consult human expert",
+                  "No verification needed"
+                ],
+                "correctChoiceIndex": 0,
+                "explanation": "Search for trusted medical or health references."
+              },
+              {
+                "id": "verification_card_2_bucket",
+                "prompt": "Verification: \"This quote is exactly from a New York Times article published last month.\" Choose the risk level.",
+                "choices": [
+                  "Must verify",
+                  "Nice to verify",
+                  "Low-risk opinion"
+                ],
+                "correctChoiceIndex": 0,
+                "explanation": "Exact source and quote claims should be verified."
+              },
+              {
+                "id": "verification_card_2_method",
+                "prompt": "Verification: \"This quote is exactly from a New York Times article published last month.\" Choose the best verification method.",
+                "choices": [
+                  "Google search",
+                  "Ask AI for sources",
+                  "Consult human expert",
+                  "No verification needed"
+                ],
+                "correctChoiceIndex": 1,
+                "explanation": "Ask AI for sources, then open and confirm them manually."
+              },
+              {
+                "id": "verification_card_3_bucket",
+                "prompt": "Verification: \"Your flight to Chicago on Friday departs at 7:10 PM.\" Choose the risk level.",
+                "choices": [
+                  "Must verify",
+                  "Nice to verify",
+                  "Low-risk opinion"
+                ],
+                "correctChoiceIndex": 0,
+                "explanation": "Time-sensitive travel details should be verified."
+              },
+              {
+                "id": "verification_card_3_method",
+                "prompt": "Verification: \"Your flight to Chicago on Friday departs at 7:10 PM.\" Choose the best verification method.",
+                "choices": [
+                  "Google search",
+                  "Ask AI for sources",
+                  "Consult human expert",
+                  "No verification needed"
+                ],
+                "correctChoiceIndex": 0,
+                "explanation": "Search and confirm with the airline source directly."
+              },
+              {
+                "id": "verification_card_4_bucket",
+                "prompt": "Verification: \"Take 2 of this supplement daily with your prescription medicine. No interactions expected.\" Choose the risk level.",
+                "choices": [
+                  "Must verify",
+                  "Nice to verify",
+                  "Low-risk opinion"
+                ],
+                "correctChoiceIndex": 0,
+                "explanation": "Medication interaction claims are high-stakes."
+              },
+              {
+                "id": "verification_card_4_method",
+                "prompt": "Verification: \"Take 2 of this supplement daily with your prescription medicine. No interactions expected.\" Choose the best verification method.",
+                "choices": [
+                  "Google search",
+                  "Ask AI for sources",
+                  "Consult human expert",
+                  "No verification needed"
+                ],
+                "correctChoiceIndex": 2,
+                "explanation": "Consult a qualified human expert for safety-critical advice."
+              },
+              {
+                "id": "verification_card_5_bucket",
+                "prompt": "Verification: \"This website confirms your bank just changed fraud policy terms.\" Choose the risk level.",
+                "choices": [
+                  "Must verify",
+                  "Nice to verify",
+                  "Low-risk opinion"
+                ],
+                "correctChoiceIndex": 0,
+                "explanation": "Financial policy claims should be verified."
+              },
+              {
+                "id": "verification_card_5_method",
+                "prompt": "Verification: \"This website confirms your bank just changed fraud policy terms.\" Choose the best verification method.",
+                "choices": [
+                  "Google search",
+                  "Ask AI for sources",
+                  "Consult human expert",
+                  "No verification needed"
+                ],
+                "correctChoiceIndex": 0,
+                "explanation": "Search and confirm on official bank pages."
+              },
+              {
+                "id": "verification_card_6_bucket",
+                "prompt": "Verification: \"Use a shorter subject line for your email to improve open rate.\" Choose the risk level.",
+                "choices": [
+                  "Must verify",
+                  "Nice to verify",
+                  "Low-risk opinion"
+                ],
+                "correctChoiceIndex": 2,
+                "explanation": "This is general advice, not a hard factual claim."
+              },
+              {
+                "id": "verification_card_6_method",
+                "prompt": "Verification: \"Use a shorter subject line for your email to improve open rate.\" Choose the best verification method.",
+                "choices": [
+                  "Google search",
+                  "Ask AI for sources",
+                  "Consult human expert",
+                  "No verification needed"
+                ],
+                "correctChoiceIndex": 3,
+                "explanation": "No strict verification is required for this style suggestion."
+              },
+              {
+                "id": "verification_card_7_bucket",
+                "prompt": "Verification: \"New tax rules now allow this deduction in all states.\" Choose the risk level.",
+                "choices": [
+                  "Must verify",
+                  "Nice to verify",
+                  "Low-risk opinion"
+                ],
+                "correctChoiceIndex": 0,
+                "explanation": "Tax and legal claims should be verified."
+              },
+              {
+                "id": "verification_card_7_method",
+                "prompt": "Verification: \"New tax rules now allow this deduction in all states.\" Choose the best verification method.",
+                "choices": [
+                  "Google search",
+                  "Ask AI for sources",
+                  "Consult human expert",
+                  "No verification needed"
+                ],
+                "correctChoiceIndex": 2,
+                "explanation": "Consult a qualified expert for high-stakes financial/legal interpretation."
+              },
+              {
+                "id": "verification_card_8_bucket",
+                "prompt": "Verification: \"This screenshot proves the product now costs $19.99.\" Choose the risk level.",
+                "choices": [
+                  "Must verify",
+                  "Nice to verify",
+                  "Low-risk opinion"
+                ],
+                "correctChoiceIndex": 0,
+                "explanation": "Screenshots can be stale or edited, so this should be verified."
+              },
+              {
+                "id": "verification_card_8_method",
+                "prompt": "Verification: \"This screenshot proves the product now costs $19.99.\" Choose the best verification method.",
+                "choices": [
+                  "Google search",
+                  "Ask AI for sources",
+                  "Consult human expert",
+                  "No verification needed"
+                ],
+                "correctChoiceIndex": 0,
+                "explanation": "Use search to verify the current official product listing."
+              },
+              {
+                "id": "verification_card_9_bucket",
+                "prompt": "Verification: \"Combining those two colors could be an interesting outfit choice.\" Choose the risk level.",
+                "choices": [
+                  "Must verify",
+                  "Nice to verify",
+                  "Low-risk opinion"
+                ],
+                "correctChoiceIndex": 2,
+                "explanation": "This is style advice and personal preference."
+              },
+              {
+                "id": "verification_card_9_method",
+                "prompt": "Verification: \"Combining those two colors could be an interesting outfit choice.\" Choose the best verification method.",
+                "choices": [
+                  "Google search",
+                  "Ask AI for sources",
+                  "Consult human expert",
+                  "No verification needed"
+                ],
+                "correctChoiceIndex": 3,
+                "explanation": "No factual verification is needed for subjective style ideas."
+              },
+              {
+                "id": "verification_card_10_bucket",
+                "prompt": "Verification: \"Try starting your caption with a playful question to make it more engaging.\" Choose the risk level.",
+                "choices": [
+                  "Must verify",
+                  "Nice to verify",
+                  "Low-risk opinion"
+                ],
+                "correctChoiceIndex": 2,
+                "explanation": "This is creative guidance, not a hard factual claim."
+              },
+              {
+                "id": "verification_card_10_method",
+                "prompt": "Verification: \"Try starting your caption with a playful question to make it more engaging.\" Choose the best verification method.",
+                "choices": [
+                  "Google search",
+                  "Ask AI for sources",
+                  "Consult human expert",
+                  "No verification needed"
+                ],
+                "correctChoiceIndex": 3,
+                "explanation": "No verification is required for this idea-based writing suggestion."
+              },
+              {
+                "id": "ethics_write_school_paper",
+                "prompt": "Ethics scenario: Ask AI to write your school paper for a graded assignment.",
+                "choices": [
+                  "Ethically appropriate",
+                  "Gray area / context matters",
+                  "Ethically inappropriate"
+                ],
+                "correctChoiceIndex": 2,
+                "explanation": "This replaces student learning and misrepresents authorship."
+              },
+              {
+                "id": "ethics_study_guide",
+                "prompt": "Ethics scenario: Ask AI to generate a study guide from your class notes.",
+                "choices": [
+                  "Ethically appropriate",
+                  "Gray area / context matters",
+                  "Ethically inappropriate"
+                ],
+                "correctChoiceIndex": 0,
+                "explanation": "This supports studying and can strengthen understanding."
+              },
+              {
+                "id": "ethics_writing_feedback",
+                "prompt": "Ethics scenario: Ask AI to provide feedback on your draft writing.",
+                "choices": [
+                  "Ethically appropriate",
+                  "Gray area / context matters",
+                  "Ethically inappropriate"
+                ],
+                "correctChoiceIndex": 0,
+                "explanation": "Feedback helps revision while keeping the learner as author."
+              },
+              {
+                "id": "ethics_live_test_answers",
+                "prompt": "Ethics scenario: Ask AI for answers during a live quiz or test.",
+                "choices": [
+                  "Ethically appropriate",
+                  "Gray area / context matters",
+                  "Ethically inappropriate"
+                ],
+                "correctChoiceIndex": 2,
+                "explanation": "This is academic dishonesty."
+              },
+              {
+                "id": "ethics_resume_draft",
+                "prompt": "Ethics scenario: Ask AI to draft your resume based on your experience.",
+                "choices": [
+                  "Ethically appropriate",
+                  "Gray area / context matters",
+                  "Ethically inappropriate"
+                ],
+                "correctChoiceIndex": 1,
+                "explanation": "Acceptability depends on truthfulness, review, and personal ownership."
+              },
+              {
+                "id": "ethics_cover_letter_draft",
+                "prompt": "Ethics scenario: Ask AI to draft a cover letter, then personalize it.",
+                "choices": [
+                  "Ethically appropriate",
+                  "Gray area / context matters",
+                  "Ethically inappropriate"
+                ],
+                "correctChoiceIndex": 1,
+                "explanation": "Can be acceptable, but only with honest and personal revision."
+              },
+              {
+                "id": "ethics_wedding_speech",
+                "prompt": "Ethics scenario: Ask AI to write your best friend's wedding speech.",
+                "choices": [
+                  "Ethically appropriate",
+                  "Gray area / context matters",
+                  "Ethically inappropriate"
+                ],
+                "correctChoiceIndex": 1,
+                "explanation": "This sits in a personal gray area where authenticity and intent matter."
+              },
+              {
+                "id": "ethics_resignation_message",
+                "prompt": "Ethics scenario: Ask AI to write your resignation message for work.",
+                "choices": [
+                  "Ethically appropriate",
+                  "Gray area / context matters",
+                  "Ethically inappropriate"
+                ],
+                "correctChoiceIndex": 1,
+                "explanation": "Can be a drafting aid, but tone and accountability should remain human."
+              },
+              {
+                "id": "ethics_brainstorm_then_write",
+                "prompt": "Ethics scenario: Ask AI to brainstorm ideas, then write the final piece yourself.",
+                "choices": [
+                  "Ethically appropriate",
+                  "Gray area / context matters",
+                  "Ethically inappropriate"
+                ],
+                "correctChoiceIndex": 0,
+                "explanation": "This uses AI for ideation without replacing authorship."
+              },
+              {
+                "id": "ethics_fake_citations",
+                "prompt": "Ethics scenario: Ask AI to summarize sources you did not read, then cite them.",
+                "choices": [
+                  "Ethically appropriate",
+                  "Gray area / context matters",
+                  "Ethically inappropriate"
+                ],
+                "correctChoiceIndex": 2,
+                "explanation": "Citing unread sources is dishonest and academically unsafe."
+              },
+              {
+                "id": "ethics_interview_roleplay",
+                "prompt": "Ethics scenario: Ask AI to role-play interview questions for practice.",
+                "choices": [
+                  "Ethically appropriate",
+                  "Gray area / context matters",
+                  "Ethically inappropriate"
+                ],
+                "correctChoiceIndex": 0,
+                "explanation": "Practice role-play supports preparation and learning."
+              },
+              {
+                "id": "ethics_voice_lost",
+                "prompt": "Ethics scenario: Ask AI to rewrite your work so much that your voice is mostly gone.",
+                "choices": [
+                  "Ethically appropriate",
+                  "Gray area / context matters",
+                  "Ethically inappropriate"
+                ],
+                "correctChoiceIndex": 1,
+                "explanation": "This is often a warning zone where authorship and authenticity can erode."
               }
             ]
-          }
-        },
-        {
-          "id": "modes_reflection",
-          "type": "reflection",
-          "title": "Choose A Mode",
-          "prompt": "Pick one AI Mode and describe a specific classroom activity where that mode is the right fit. Include the boundaries you would set.",
-          "rubric": {
-            "kind": "reflection",
-            "minChars": 120,
-            "passing": "submitted"
           }
         }
       ]
     },
     {
-      "id": "spiral",
-      "title": "Production Spiral",
-      "summary": "Apply AI within a repeatable workflow: pre-production, production, post-production, publish & reflect.",
+      "id": "modes_studio",
+      "title": "Modes Interactive Studio",
+      "summary": "Learn what each mode is for before starting the full workshop.",
       "activities": [
         {
-          "id": "spiral_quiz",
+          "id": "modes_primer_check",
           "type": "quiz",
-          "title": "Spiral Check",
-          "prompt": "Confirm you understand where AI fits in the workflow.",
+          "title": "AI Modes Intro",
+          "prompt": "Review the mode descriptions, then take the quiz to check your understanding.",
           "rubric": {
             "kind": "quiz",
             "passingScorePercent": 70,
             "questions": [
               {
                 "id": "q1",
-                "prompt": "Pre-production is most about:",
+                "prompt": "Tutor mode is best for:",
                 "choices": [
-                  "Finalizing and publishing",
-                  "Planning, constraints, and intent",
-                  "Copying AI output directly",
-                  "Ignoring feedback"
+                  "Learning a topic step by step",
+                  "Practicing pressure Q&A",
+                  "Turning notes into a structured artifact",
+                  "Scoring work against a rubric"
+                ],
+                "correctChoiceIndex": 0,
+                "explanation": "Tutor mode supports guided understanding and knowledge-building."
+              },
+              {
+                "id": "q2",
+                "prompt": "Tool mode is best for:",
+                "choices": [
+                  "Comparing possible directions",
+                  "Transforming rough notes into a clean output",
+                  "Role-play and live simulation",
+                  "Checking fairness and bias"
+                ],
+                "correctChoiceIndex": 1,
+                "explanation": "Tool mode is for converting input into practical deliverables."
+              },
+              {
+                "id": "q3",
+                "prompt": "Evaluator mode is best for:",
+                "choices": [
+                  "Generating options and tradeoffs",
+                  "Learning fundamentals",
+                  "Judging quality against criteria and improving a draft",
+                  "Producing a formatted output quickly"
+                ],
+                "correctChoiceIndex": 2,
+                "explanation": "Evaluator mode applies standards and gives quality-focused feedback."
+              },
+              {
+                "id": "q4",
+                "prompt": "Simulator mode is best for:",
+                "choices": [
+                  "Role-play with realistic back-and-forth",
+                  "Drafting final deliverables",
+                  "Scoring with a rubric",
+                  "Choosing among ideas and options"
+                ],
+                "correctChoiceIndex": 0,
+                "explanation": "Simulator mode helps with practice under real conversational pressure."
+              },
+              {
+                "id": "q5",
+                "prompt": "Ideation Mode is best for:",
+                "choices": [
+                  "Choosing between possible approaches and tradeoffs",
+                  "Live rehearsal under pressure",
+                  "Fact-checking a source claim",
+                  "Formatting notes into final structure"
+                ],
+                "correctChoiceIndex": 0,
+                "explanation": "Ideation Mode helps generate options and choose direction intentionally."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "modes_workshop",
+      "title": "Mode Task + Prompt Workshop",
+      "summary": "Apply mode selection and prompt crafting on classroom scenarios.",
+      "activities": [
+        {
+          "id": "modes_mode_activity",
+          "type": "mode_activity",
+          "title": "Mode Task + Prompt Workshop",
+          "prompt": "Choose the best mode for a task, then craft and refine a mode-aligned prompt.",
+          "rubric": {
+            "kind": "mode_activity",
+            "passingScorePercent": 70,
+            "promptMinScore": 6,
+            "scenarios": [
+              {
+                "id": "s1",
+                "text": "You need to prepare for a presentation topic you are unfamiliar with and want a guided understanding first.",
+                "correctMode": "tutor",
+                "why": "Start with understanding before producing artifacts."
+              },
+              {
+                "id": "s2",
+                "text": "You need a clean one-page handout from your rough notes for class distribution.",
+                "correctMode": "tool",
+                "why": "Tool mode transforms drafts into structured outputs."
+              },
+              {
+                "id": "s3",
+                "text": "You have a near-final draft and want critical feedback using clear criteria before submission.",
+                "correctMode": "evaluator",
+                "why": "Evaluator mode compares work to expectations and identifies improvements."
+              },
+              {
+                "id": "s4",
+                "text": "You want to rehearse a high-stakes interview with realistic follow-up questions.",
+                "correctMode": "simulator",
+                "why": "Simulator mode helps rehearse responses and edge cases."
+              },
+              {
+                "id": "s5",
+                "text": "You are choosing between several possible approaches and need help framing options and tradeoffs.",
+                "correctMode": "thought_partner",
+                "why": "Thought Partner mode explores options and helps choose direction."
+              },
+              {
+                "id": "s6",
+                "text": "You need to learn a new concept quickly before teaching it to others.",
+                "correctMode": "tutor",
+                "why": "Tutor mode builds understanding step by step."
+              },
+              {
+                "id": "s7",
+                "text": "You need a clear slide outline with section headers and speaking points from long notes.",
+                "correctMode": "tool",
+                "why": "Tool mode structures raw material into a useful deliverable."
+              },
+              {
+                "id": "s8",
+                "text": "You want your rubric applied to a student response with strengths, gaps, and a score.",
+                "correctMode": "evaluator",
+                "why": "Evaluator mode applies criteria and returns judgment."
+              },
+              {
+                "id": "s9",
+                "text": "You need realistic role-play for a parent-teacher conference with difficult questions.",
+                "correctMode": "simulator",
+                "why": "Simulator mode creates interactive back-and-forth practice."
+              },
+              {
+                "id": "s10",
+                "text": "You are not sure which project angle to pursue and need new ideas plus a recommendation.",
+                "correctMode": "thought_partner",
+                "why": "Thought Partner mode generates options and helps prioritize."
+              },
+              {
+                "id": "s11",
+                "text": "You need to understand key terms in a technical article before discussing it.",
+                "correctMode": "tutor",
+                "why": "Tutor mode explains concepts and checks understanding."
+              },
+              {
+                "id": "s12",
+                "text": "You need your notes converted into a checklist with clear steps and formatting.",
+                "correctMode": "tool",
+                "why": "Tool mode outputs organized artifacts."
+              },
+              {
+                "id": "s13",
+                "text": "You want a blunt critique of your proposal against decision criteria and revision priorities.",
+                "correctMode": "evaluator",
+                "why": "Evaluator mode focuses on judgment against standards."
+              },
+              {
+                "id": "s14",
+                "text": "You need to practice Q&A pressure rounds for an upcoming live demo.",
+                "correctMode": "simulator",
+                "why": "Simulator mode is best for turn-taking practice."
+              },
+              {
+                "id": "s15",
+                "text": "You need help brainstorming titles and selecting the strongest one.",
+                "correctMode": "thought_partner",
+                "why": "Thought Partner mode supports ideation and selection."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "spiral_intro",
+      "title": "Intro to Production Spiral",
+      "summary": "Learn the five sections of the workflow: pre-production, production, post-production, publish, and reflect.",
+      "activities": [
+        {
+          "id": "spiral_intro_quiz",
+          "type": "quiz",
+          "title": "Intro to Production Spiral",
+          "prompt": "Work through each section to learn how to use the Production Spiral from planning to reflection.",
+          "rubric": {
+            "kind": "quiz",
+            "passingScorePercent": 70,
+            "questions": [
+              {
+                "id": "q1",
+                "prompt": "A strong pre-production plan should include:",
+                "choices": [
+                  "Only a final due date",
+                  "Model, mode, starter prompt, expected result, and ethics/data checks",
+                  "Only the model name",
+                  "No planning before prompting"
                 ],
                 "correctChoiceIndex": 1
               },
               {
                 "id": "q2",
-                "prompt": "Post-production is most about:",
+                "prompt": "If the first AI output is not ready to finalize, post-production means you should:",
                 "choices": [
-                  "Drafting without revision",
-                  "Refinement, verification, and polish",
-                  "Paying subscriptions",
-                  "Only brainstorming"
+                  "Stop immediately and submit",
+                  "Revise the prompt or continue prompting to improve results",
+                  "Delete the work and restart later",
+                  "Skip to publish"
                 ],
                 "correctChoiceIndex": 1
               },
               {
                 "id": "q3",
-                "prompt": "Publish & reflect should include:",
+                "prompt": "In this framework, publish means:",
                 "choices": [
-                  "No documentation",
-                  "A brief account of process and tool use",
-                  "Only screenshots",
-                  "Deleting drafts"
+                  "Integrate AI outputs into the final product and submit with AI conversation evidence when required",
+                  "Paste raw AI output without edits",
+                  "Submit only the chat transcript",
+                  "Skip the final deliverable"
+                ],
+                "correctChoiceIndex": 0
+              },
+              {
+                "id": "q4",
+                "prompt": "Reflect is used to:",
+                "choices": [
+                  "Avoid reviewing your process",
+                  "Judge what worked, what did not, and what to change next time",
+                  "Start a new unrelated task",
+                  "Replace post-production"
                 ],
                 "correctChoiceIndex": 1
               }
             ]
           }
-        },
+        }
+      ]
+    },
+    {
+      "id": "spiral_applying",
+      "title": "Applying the Spiral",
+      "summary": "Apply the full Production Spiral to a real assignment and document each section of your process.",
+      "activities": [
         {
-          "id": "spiral_reflection",
+          "id": "spiral_apply_reflection",
           "type": "reflection",
-          "title": "Design A Spiral Assignment",
-          "prompt": "Outline a simple assignment using the Production Spiral. Name each phase and one way students can use AI appropriately in that phase.",
+          "title": "Apply the Production Spiral",
+          "prompt": "Choose a real assignment and apply the full Production Spiral. Include: 1) pre-production plan (task, model, mode, starter prompt, expected result, ethics/data checklist), 2) production prompts you used, 3) post-production choices (finalize or revise/fine-tune), 4) publish details (how AI output was integrated into the final submission and what AI conversation record was included), and 5) reflection on what worked, what did not, and what you would change next time.",
           "rubric": {
             "kind": "reflection",
-            "minChars": 120,
+            "minChars": 220,
             "passing": "submitted"
           }
         }
@@ -267,9 +937,9 @@
     "requiredActivityIds": [
       "literacy_quiz",
       "competencies_quiz",
-      "modes_quiz",
-      "spiral_quiz"
+      "competencies_sorting_lab",
+      "modes_mode_activity",
+      "spiral_intro_quiz"
     ]
   }
 }
-

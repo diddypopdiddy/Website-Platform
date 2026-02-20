@@ -14,7 +14,8 @@
     "dev:web": "npm run dev -w @aipf/web",
     "build": "npm run build -w @aipf/core && npm run build -w @aipf/api && npm run build -w @aipf/web",
     "typecheck": "npm run typecheck -w @aipf/core && npm run typecheck -w @aipf/api && npm run typecheck -w @aipf/web",
-    "lint": "npm run lint -w @aipf/core && npm run lint -w @aipf/api && npm run lint -w @aipf/web"
+    "lint": "npm run lint -w @aipf/core && npm run lint -w @aipf/api && npm run lint -w @aipf/web",
+    "test": "npm run test -w @aipf/core && npm run test -w @aipf/api && npm run test -w @aipf/web"
   },
   "devDependencies": {
     "concurrently": "^9.1.0"

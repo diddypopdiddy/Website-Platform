@@ -1,15 +1,22 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
+import { getErrorMessage } from "../api";
 import { useAuth } from "../auth";
 
 export function SignupPage() {
   const auth = useAuth();
   const nav = useNavigate();
+  const location = useLocation();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+
+  const nextPath =
+    typeof (location.state as { from?: unknown } | null)?.from === "string"
+      ? ((location.state as { from: string }).from || "/app")
+      : "/app";
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -17,9 +24,9 @@ export function SignupPage() {
     setSubmitting(true);
     try {
       await auth.signup({ email, password });
-      nav("/app", { replace: true });
-    } catch (err: any) {
-      setError(err?.data?.error || err?.message || "signup_failed");
+      nav(nextPath, { replace: true });
+    } catch (err: unknown) {
+      setError(getErrorMessage(err, "We couldn't create your account. Please try again."));
     } finally {
       setSubmitting(false);
     }
@@ -27,7 +34,7 @@ export function SignupPage() {
 
   return (
     <section className="card">
-      <h1>Sign up</h1>
+      <h1 className="page-title">Sign up</h1>
       <form className="form" onSubmit={onSubmit}>
         <label className="label">
           Email
@@ -44,15 +51,14 @@ export function SignupPage() {
             required
           />
         </label>
-        {error ? <p className="error">Error: {error}</p> : null}
+        {error ? <p className="error">{error}</p> : null}
         <button className="button" disabled={submitting}>
           {submitting ? "Creating..." : "Create account"}
         </button>
       </form>
-      <p className="muted">
-        Already have an account? <Link to="/login">Log in</Link>
+      <p className="page-meta">
+        Already have an account? <Link to="/login" state={location.state}>Log in</Link>
       </p>
     </section>
   );
 }
-

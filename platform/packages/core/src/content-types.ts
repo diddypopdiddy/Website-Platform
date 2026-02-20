@@ -2,7 +2,16 @@ export type CourseId = string;
 export type ModuleId = string;
 export type ActivityId = string;
 
-export type ActivityType = "reflection" | "quiz" | "checklist" | "upload";
+export type ActivityType = "reflection" | "quiz" | "checklist" | "upload" | "mode_activity";
+
+export type ModeKey = "thought_partner" | "tutor" | "evaluator" | "tool" | "simulator";
+
+export type ModeScenario = {
+  id: string;
+  text: string;
+  correctMode: ModeKey;
+  why: string;
+};
 
 export type QuizQuestion = {
   id: string;
@@ -35,6 +44,12 @@ export type ActivityRubric =
   | {
       kind: "upload";
       passing: "uploaded";
+    }
+  | {
+      kind: "mode_activity";
+      passingScorePercent: number;
+      promptMinScore: number;
+      scenarios: ModeScenario[];
     };
 
 export type ActivityContent = {
@@ -75,4 +90,3 @@ export type CourseCatalog = {
   version: string;
   courses: Array<Pick<CourseContent, "id" | "slug" | "title" | "description" | "version">>;
 };
-

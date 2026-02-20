@@ -6,8 +6,9 @@ import type { AppContext } from "../context.js";
 import { hashPassword, verifyPassword } from "../auth/passwords.js";
 import { createSession, revokeSession } from "../auth/sessions.js";
 import { requireAuth } from "../auth/middleware.js";
-import { getEntitlement } from "../billing/entitlements.js";
+import { getEntitlement, isEntitlementActive } from "../billing/entitlements.js";
 import { entitlements, users } from "../db/schema.js";
+import { getPrimaryOrganizationAccess, normalizeEmail } from "../orgs/access.js";
 
 const signupSchema = z.object({
   email: z.string().email(),
@@ -18,10 +19,6 @@ const loginSchema = z.object({
   email: z.string().email(),
   password: z.string().min(1).max(200)
 });
-
-function normalizeEmail(email: string): string {
-  return email.trim().toLowerCase();
-}
 
 function setSessionCookie(
   ctx: AppContext,
@@ -39,7 +36,60 @@ function setSessionCookie(
   reply.setCookie(ctx.config.SESSION_COOKIE_NAME, params.token, options);
 }
 
+async function buildAuthPayload(ctx: AppContext, user: { id: string; email: string }) {
+  const entitlement = await getEntitlement(ctx.db, user.id);
+  const orgAccess = await getPrimaryOrganizationAccess(ctx.db, user.id);
+  const courseAccess = isEntitlementActive(entitlement) || Boolean(orgAccess?.hasSeatAccess);
+  return { user, entitlement, orgAccess, courseAccess };
+}
+
 export function registerAuthRoutes(app: FastifyInstance, ctx: AppContext) {
+  if (ctx.config.NODE_ENV === "development") {
+    app.post("/auth/demo-login", async (_, reply) => {
+      const demoEmail = "demo@local.aipf";
+      const existing = await ctx.db
+        .select({ id: users.id, email: users.email })
+        .from(users)
+        .where(eq(users.email, demoEmail))
+        .limit(1);
+
+      let demoUser = existing[0];
+      if (!demoUser) {
+        const passwordHash = await hashPassword("demo-only-not-for-real-auth");
+        const inserted = await ctx.db
+          .insert(users)
+          .values({ email: demoEmail, passwordHash })
+          .returning({ id: users.id, email: users.email });
+        demoUser = inserted[0];
+      }
+
+      await ctx.db
+        .insert(entitlements)
+        .values({
+          userId: demoUser.id,
+          status: "active",
+          plan: "pro",
+          currentPeriodEnd: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
+          updatedAt: new Date()
+        })
+        .onConflictDoUpdate({
+          target: entitlements.userId,
+          set: {
+            status: "active",
+            plan: "pro",
+            currentPeriodEnd: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
+            updatedAt: new Date()
+          }
+        });
+
+      const session = await createSession(ctx.db, ctx.config, demoUser.id);
+      setSessionCookie(ctx, reply, session);
+
+      const payload = await buildAuthPayload(ctx, { id: demoUser.id, email: demoUser.email });
+      return reply.send(payload);
+    });
+  }
+
   app.post("/auth/signup", { config: { rateLimit: { max: 10, timeWindow: "1 minute" } } }, async (request, reply) => {
     const body = signupSchema.parse(request.body);
     const email = normalizeEmail(body.email);
@@ -51,7 +101,9 @@ export function registerAuthRoutes(app: FastifyInstance, ctx: AppContext) {
     const inserted = await ctx.db
       .insert(users)
       .values({ email, passwordHash })
+      .onConflictDoNothing()
       .returning({ id: users.id, email: users.email });
+    if (inserted.length === 0) return reply.code(409).send({ error: "email_in_use" });
 
     const user = inserted[0];
     await ctx.db
@@ -62,8 +114,8 @@ export function registerAuthRoutes(app: FastifyInstance, ctx: AppContext) {
     const session = await createSession(ctx.db, ctx.config, user.id);
     setSessionCookie(ctx, reply, session);
 
-    const entitlement = await getEntitlement(ctx.db, user.id);
-    return reply.send({ user, entitlement });
+    const payload = await buildAuthPayload(ctx, user);
+    return reply.send(payload);
   });
 
   app.post("/auth/login", { config: { rateLimit: { max: 20, timeWindow: "1 minute" } } }, async (request, reply) => {
@@ -85,8 +137,8 @@ export function registerAuthRoutes(app: FastifyInstance, ctx: AppContext) {
     const session = await createSession(ctx.db, ctx.config, user.id);
     setSessionCookie(ctx, reply, session);
 
-    const entitlement = await getEntitlement(ctx.db, user.id);
-    return reply.send({ user: { id: user.id, email: user.email }, entitlement });
+    const payload = await buildAuthPayload(ctx, { id: user.id, email: user.email });
+    return reply.send(payload);
   });
 
   app.post("/auth/logout", { preHandler: requireAuth(ctx) }, async (request, reply) => {
@@ -100,7 +152,6 @@ export function registerAuthRoutes(app: FastifyInstance, ctx: AppContext) {
   });
 
   app.get("/auth/me", { preHandler: requireAuth(ctx) }, async (request) => {
-    const entitlement = await getEntitlement(ctx.db, request.user!.id);
-    return { user: request.user, entitlement };
+    return buildAuthPayload(ctx, request.user!);
   });
 }

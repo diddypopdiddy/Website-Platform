@@ -12,14 +12,36 @@ export type Entitlement = {
   currentPeriodEnd?: string | null;
 };
 
+export type OrganizationAccess = {
+  organization: {
+    id: string;
+    name: string;
+    slug: string;
+    status: "active" | "inactive";
+    seatLimit: number;
+    aiFeaturesEnabled: boolean;
+    ownerUserId: string;
+  };
+  membership: {
+    role: "admin" | "teacher";
+    seatAssigned: boolean;
+    isOwner: boolean;
+  };
+  hasSeatAccess: boolean;
+};
+
 type AuthContextValue = {
   user: User | null;
   entitlement: Entitlement | null;
+  orgAccess: OrganizationAccess | null;
   loading: boolean;
   entitled: boolean;
+  hasDistrictAccess: boolean;
+  aiFeaturesEnabled: boolean;
   refresh: () => Promise<void>;
   signup: (params: { email: string; password: string }) => Promise<void>;
   login: (params: { email: string; password: string }) => Promise<void>;
+  demoLogin: () => Promise<void>;
   logout: () => Promise<void>;
 };
 
@@ -38,20 +60,33 @@ function isEntitled(entitlement: Entitlement | null): boolean {
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [entitlement, setEntitlement] = useState<Entitlement | null>(null);
+  const [orgAccess, setOrgAccess] = useState<OrganizationAccess | null>(null);
   const [loading, setLoading] = useState(true);
+
+  const applyPayload = (payload: {
+    user: User;
+    entitlement: Entitlement | null;
+    orgAccess?: OrganizationAccess | null;
+    courseAccess?: boolean;
+  }) => {
+    setUser(payload.user);
+    setEntitlement(payload.entitlement);
+    setOrgAccess(payload.orgAccess ?? null);
+  };
 
   const refresh = async () => {
     try {
-      const res = await apiJson<{ user: User; entitlement: Entitlement | null }>("/api/auth/me");
-      setUser(res.user);
-      setEntitlement(res.entitlement);
-    } catch (err: any) {
-      if (err?.status === 401) {
-        setUser(null);
-        setEntitlement(null);
-      } else {
-        throw err;
-      }
+      const res = await apiJson<{
+        user: User;
+        entitlement: Entitlement | null;
+        orgAccess?: OrganizationAccess | null;
+        courseAccess?: boolean;
+      }>("/api/auth/me");
+      applyPayload(res);
+    } catch {
+      setUser(null);
+      setEntitlement(null);
+      setOrgAccess(null);
     } finally {
       setLoading(false);
     }
@@ -66,32 +101,59 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     () => ({
       user,
       entitlement,
+      orgAccess,
       loading,
-      entitled: isEntitled(entitlement),
+      entitled: isEntitled(entitlement) || Boolean(orgAccess?.hasSeatAccess),
+      hasDistrictAccess: Boolean(orgAccess?.hasSeatAccess),
+      aiFeaturesEnabled: orgAccess?.hasSeatAccess ? orgAccess.organization.aiFeaturesEnabled : true,
       refresh,
       signup: async ({ email, password }) => {
-        const res = await apiJson<{ user: User; entitlement: Entitlement | null }>("/api/auth/signup", {
+        const res = await apiJson<{
+          user: User;
+          entitlement: Entitlement | null;
+          orgAccess?: OrganizationAccess | null;
+          courseAccess?: boolean;
+        }>("/api/auth/signup", {
           method: "POST",
           body: JSON.stringify({ email, password })
         });
-        setUser(res.user);
-        setEntitlement(res.entitlement);
+        applyPayload(res);
       },
       login: async ({ email, password }) => {
-        const res = await apiJson<{ user: User; entitlement: Entitlement | null }>("/api/auth/login", {
+        const res = await apiJson<{
+          user: User;
+          entitlement: Entitlement | null;
+          orgAccess?: OrganizationAccess | null;
+          courseAccess?: boolean;
+        }>("/api/auth/login", {
           method: "POST",
           body: JSON.stringify({ email, password })
         });
-        setUser(res.user);
-        setEntitlement(res.entitlement);
+        applyPayload(res);
+      },
+      demoLogin: async () => {
+        const res = await apiJson<{
+          user: User;
+          entitlement: Entitlement | null;
+          orgAccess?: OrganizationAccess | null;
+          courseAccess?: boolean;
+        }>("/api/auth/demo-login", {
+          method: "POST"
+        });
+        applyPayload(res);
       },
       logout: async () => {
-        await apiJson<{ ok: true }>("/api/auth/logout", { method: "POST" });
+        try {
+          await apiJson<{ ok: true }>("/api/auth/logout", { method: "POST" });
+        } catch {
+          // Local sign-out should still work if the server request fails.
+        }
         setUser(null);
         setEntitlement(null);
+        setOrgAccess(null);
       }
     }),
-    [user, entitlement, loading]
+    [user, entitlement, orgAccess, loading]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
@@ -102,4 +164,3 @@ export function useAuth() {
   if (!ctx) throw new Error("useAuth must be used inside AuthProvider");
   return ctx;
 }
-

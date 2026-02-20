@@ -12,9 +12,11 @@ export function BillingSuccessPage() {
 
   return (
     <section className="card">
-      <h1>Checkout complete</h1>
-      <p className="muted">We&apos;re syncing your subscription. If access is still inactive, refresh in a moment.</p>
-      <p className="muted">Access: {auth.entitled ? "Active" : "Inactive"}</p>
+      <h1 className="page-title">Checkout complete</h1>
+      <p className="page-meta">We&apos;re syncing your subscription. If access is still inactive, refresh in a moment.</p>
+      <p className="page-meta">
+        Access: <span className={`pill ${auth.entitled ? "pill-success" : "pill-muted"}`}>{auth.entitled ? "Active" : "Inactive"}</span>
+      </p>
       <div className="actions">
         <button className="button" onClick={() => void auth.refresh()}>
           Refresh status
@@ -26,4 +28,3 @@ export function BillingSuccessPage() {
     </section>
   );
 }
-

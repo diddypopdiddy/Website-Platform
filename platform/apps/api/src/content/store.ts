@@ -16,7 +16,7 @@ async function readJsonFile<T>(filePath: string): Promise<T> {
 
 export async function loadContentStore(contentDir?: string): Promise<ContentStore> {
   const here = path.dirname(fileURLToPath(import.meta.url));
-  const baseDir = contentDir ?? path.resolve(here, "../../../content/v1");
+  const baseDir = contentDir ?? path.resolve(here, "../../../../content/v1");
 
   const catalogPath = path.join(baseDir, "catalog.json");
   const catalog = await readJsonFile<CourseCatalog>(catalogPath);
@@ -33,4 +33,3 @@ export async function loadContentStore(contentDir?: string): Promise<ContentStor
     getCourseBySlug: (slug) => coursesBySlug.get(slug) ?? null
   };
 }
-

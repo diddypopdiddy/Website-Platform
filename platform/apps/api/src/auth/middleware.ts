@@ -2,6 +2,7 @@ import type { FastifyReply, FastifyRequest } from "fastify";
 
 import type { AppContext } from "../context.js";
 import { getEntitlement, isEntitlementActive } from "../billing/entitlements.js";
+import { getPrimaryOrganizationAccess } from "../orgs/access.js";
 import { getSessionUser } from "./sessions.js";
 
 export function requireAuth(ctx: AppContext) {
@@ -17,6 +18,7 @@ export function requireAuth(ctx: AppContext) {
     }
 
     request.user = user;
+    request.orgAccess = await getPrimaryOrganizationAccess(ctx.db, user.id);
   };
 }
 
@@ -24,10 +26,13 @@ export function requireActiveEntitlement(ctx: AppContext) {
   return async function entitlementPreHandler(request: FastifyRequest, reply: FastifyReply) {
     if (!request.user) return reply.code(401).send({ error: "unauthorized" });
 
+    const orgAccess = request.orgAccess ?? (await getPrimaryOrganizationAccess(ctx.db, request.user.id));
+    request.orgAccess = orgAccess;
     const entitlement = await getEntitlement(ctx.db, request.user.id);
-    if (!isEntitlementActive(entitlement)) {
+    const hasPaidAccess = isEntitlementActive(entitlement);
+    const hasDistrictSeatAccess = Boolean(orgAccess?.hasSeatAccess);
+    if (!hasPaidAccess && !hasDistrictSeatAccess) {
       return reply.code(402).send({ error: "payment_required" });
     }
   };
 }
-

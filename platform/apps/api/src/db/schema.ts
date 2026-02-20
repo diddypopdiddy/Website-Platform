@@ -51,6 +51,73 @@ export const entitlements = pgTable(
   })
 );
 
+export const organizations = pgTable(
+  "organizations",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    name: text("name").notNull(),
+    slug: text("slug").notNull(),
+    status: text("status").notNull().default("active"), // "active" | "inactive"
+    seatLimit: integer("seat_limit").notNull().default(1),
+    aiFeaturesEnabled: boolean("ai_features_enabled").notNull().default(true),
+    ownerUserId: uuid("owner_user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => ({
+    slugUnique: uniqueIndex("organizations_slug_unique").on(t.slug),
+    ownerUserIdIdx: index("organizations_owner_user_id_idx").on(t.ownerUserId)
+  })
+);
+
+export const organizationMemberships = pgTable(
+  "organization_memberships",
+  {
+    organizationId: uuid("organization_id")
+      .notNull()
+      .references(() => organizations.id, { onDelete: "cascade" }),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    role: text("role").notNull(), // "admin" | "teacher"
+    seatAssigned: boolean("seat_assigned").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => ({
+    pk: primaryKey({ columns: [t.organizationId, t.userId], name: "organization_memberships_pk" }),
+    userIdIdx: index("organization_memberships_user_id_idx").on(t.userId),
+    orgIdIdx: index("organization_memberships_org_id_idx").on(t.organizationId)
+  })
+);
+
+export const organizationInvites = pgTable(
+  "organization_invites",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    organizationId: uuid("organization_id")
+      .notNull()
+      .references(() => organizations.id, { onDelete: "cascade" }),
+    email: text("email").notNull(),
+    role: text("role").notNull(), // "admin" | "teacher"
+    tokenHash: text("token_hash").notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    acceptedAt: timestamp("accepted_at", { withTimezone: true }),
+    revokedAt: timestamp("revoked_at", { withTimezone: true }),
+    createdByUserId: uuid("created_by_user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (t) => ({
+    tokenHashUnique: uniqueIndex("organization_invites_token_hash_unique").on(t.tokenHash),
+    orgIdIdx: index("organization_invites_org_id_idx").on(t.organizationId),
+    emailIdx: index("organization_invites_email_idx").on(t.email)
+  })
+);
+
 export const courseProgress = pgTable(
   "course_progress",
   {

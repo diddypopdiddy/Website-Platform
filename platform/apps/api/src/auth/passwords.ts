@@ -1,7 +1,4 @@
 import { randomBytes, scrypt as scryptCb, timingSafeEqual } from "node:crypto";
-import { promisify } from "node:util";
-
-const scrypt = promisify(scryptCb);
 
 const KEY_LEN = 64;
 const SALT_LEN = 16;
@@ -10,14 +7,24 @@ const SCRYPT_R = 8;
 const SCRYPT_P = 1;
 const SCRYPT_MAXMEM = 128 * 1024 * 1024;
 
+function scryptBuffer(password: string, salt: Buffer, keyLen: number, N: number, r: number, p: number): Promise<Buffer> {
+  return new Promise((resolve, reject) => {
+    scryptCb(
+      password,
+      salt,
+      keyLen,
+      { N, r, p, maxmem: SCRYPT_MAXMEM },
+      (err, derivedKey) => {
+        if (err) return reject(err);
+        resolve(derivedKey as Buffer);
+      }
+    );
+  });
+}
+
 export async function hashPassword(password: string): Promise<string> {
   const salt = randomBytes(SALT_LEN);
-  const derived = (await scrypt(password, salt, KEY_LEN, {
-    N: SCRYPT_N,
-    r: SCRYPT_R,
-    p: SCRYPT_P,
-    maxmem: SCRYPT_MAXMEM
-  })) as Buffer;
+  const derived = await scryptBuffer(password, salt, KEY_LEN, SCRYPT_N, SCRYPT_R, SCRYPT_P);
 
   return [
     "scrypt",
@@ -44,13 +51,7 @@ export async function verifyPassword(password: string, stored: string): Promise<
   const expected = Buffer.from(hashB64, "base64");
   if (expected.length !== KEY_LEN) return false;
 
-  const derived = (await scrypt(password, salt, expected.length, {
-    N,
-    r,
-    p,
-    maxmem: SCRYPT_MAXMEM
-  })) as Buffer;
+  const derived = await scryptBuffer(password, salt, expected.length, N, r, p);
 
   return timingSafeEqual(derived, expected);
 }
-

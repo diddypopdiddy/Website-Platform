@@ -6,10 +6,7 @@ import type { Db } from "../db/client.js";
 import { entitlements } from "../db/schema.js";
 
 export function createStripe(config: Config): Stripe {
-  return new Stripe(config.STRIPE_SECRET_KEY, {
-    // Let Stripe SDK pick a safe default; pin if your org requires it.
-    apiVersion: "2024-06-20"
-  });
+  return new Stripe(config.STRIPE_SECRET_KEY);
 }
 
 export async function ensureStripeCustomerId(db: Db, stripe: Stripe, user: { id: string; email: string }): Promise<string> {

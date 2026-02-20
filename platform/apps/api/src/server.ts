@@ -5,7 +5,7 @@ import Fastify from "fastify";
 import cookie from "@fastify/cookie";
 import cors from "@fastify/cors";
 import helmet from "@fastify/helmet";
-import rawBody from "@fastify/raw-body";
+import rawBody from "fastify-raw-body";
 import rateLimit from "@fastify/rate-limit";
 import { sql } from "drizzle-orm";
 import { ZodError } from "zod";
@@ -19,6 +19,7 @@ import { registerAuthRoutes } from "./routes/auth.js";
 import { registerBillingRoutes } from "./routes/billing.js";
 import { registerContentRoutes } from "./routes/content.js";
 import { registerAppRoutes } from "./routes/app.js";
+import { registerOrganizationRoutes } from "./routes/orgs.js";
 
 export async function buildServer(config: Config) {
   const app = Fastify({
@@ -29,6 +30,17 @@ export async function buildServer(config: Config) {
   app.setErrorHandler((err, request, reply) => {
     if (err instanceof ZodError) {
       return reply.code(400).send({ error: "validation_error", issues: err.issues });
+    }
+
+    const statusCode = typeof (err as { statusCode?: unknown }).statusCode === "number"
+      ? (err as { statusCode: number }).statusCode
+      : 500;
+    if (statusCode >= 400 && statusCode < 500) {
+      const message = err instanceof Error ? err.message : "request_error";
+      return reply.code(statusCode).send({
+        error: (err as { code?: string }).code ?? "bad_request",
+        message
+      });
     }
 
     request.log.error({ err }, "unhandled_error");
@@ -69,6 +81,7 @@ export async function buildServer(config: Config) {
     registerAuthRoutes(api, ctx);
     registerContentRoutes(api, ctx);
     registerBillingRoutes(api, ctx);
+    registerOrganizationRoutes(api, ctx);
     registerAppRoutes(api, ctx);
   }, { prefix: "/api" });
 

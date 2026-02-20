@@ -4,8 +4,8 @@ import { Link } from "react-router-dom";
 export function BillingCancelPage() {
   return (
     <section className="card">
-      <h1>Checkout canceled</h1>
-      <p className="muted">No changes were made. You can try again anytime.</p>
+      <h1 className="page-title">Checkout canceled</h1>
+      <p className="page-meta">No changes were made. You can try again anytime.</p>
       <div className="actions">
         <Link className="button" to="/app/billing">
           Try again
@@ -17,4 +17,3 @@ export function BillingCancelPage() {
     </section>
   );
 }
-

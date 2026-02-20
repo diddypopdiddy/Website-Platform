@@ -18,7 +18,8 @@
     "dev": "tsc -p tsconfig.json --watch",
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "lint": "echo \"(no lint configured yet)\""
+    "lint": "tsc -p tsconfig.json --noEmit --pretty false",
+    "test": "npm run build && node --test tests/**/*.test.mjs"
   },
   "devDependencies": {
     "typescript": "^5.7.3"

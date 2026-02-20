@@ -1,0 +1,8 @@
+.DS_Store
+**/.DS_Store
+.codex/
+node_modules/
+platform/node_modules/
+.env
+.env.*
+package-lock.json

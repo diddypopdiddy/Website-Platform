@@ -1,13 +1,12 @@
 {
-  "version": "v1",
+  "version": "v2",
   "courses": [
     {
       "id": "course_aipf",
       "slug": "ai-production-framework",
       "title": "AI Production Framework",
       "description": "A practical system for teaching responsible, intentional AI use in the classroom.",
-      "version": "v1"
+      "version": "v2"
     }
   ]
 }
-
